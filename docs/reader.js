@@ -294,12 +294,15 @@ function showPart(p) {
       else if (it.s) {
         const bk = isBekker(it.s);
         const lab = it.d || it.s.split(".").pop();
-        const kind = it.k === "cap" ? " capm" : it.k === "sec" ? " secm" : "";
+        const kind = it.k === "cap" ? " capm" : it.k === "sec" ? " secm"
+          : it.k === "v" ? (+it.d % 5 === 0 ? " vm v5" : " vm") : "";
         inner += `<a class="sec${kind}${bk ? " bk" : ""}${bk && it.d && it.d === it.s ? " bkp" : ""}" href="#/t/${R.id}/${esc(it.s)}" data-s="${esc(it.s)}" title="${esc(refLabel(it.s))}">${esc(lab)}</a>`;
       }
       else if (it.pb) inner += `<span class="pb" title="página ${esc(it.pb)} da edição impressa">${esc(it.pb)}</span>`;
     }
-    html += b.t === "h" ? `<h1 class="rtitle" lang="grc">${inner}</h1>` : `<p lang="grc">${inner}</p>`;
+    // poesia: cada verso num bloco próprio, para que o verso longo que quebra fique recuado
+    if (doc.meta.verso && b.t !== "h") inner = `<span class="vl">${inner.split("<br>").join('</span><span class="vl">')}</span>`;
+    html += b.t === "h" ? `<h1 class="rtitle" lang="grc">${inner}</h1>` : `<p lang="grc"${doc.meta.verso ? ' class="verse"' : ""}>${inner}</p>`;
   }
   $("#rtext").innerHTML = html;
   // navegação: parte atual, capítulos dela, parte anterior/seguinte

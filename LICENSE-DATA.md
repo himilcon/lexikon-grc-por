@@ -46,6 +46,8 @@ português na interface. Os arquivos de `docs/textos/` são distribuídos sob **
   (<https://github.com/vgorman1/Greek-Dependency-Trees>), licença **CC BY-NC-SA 4.0**
   (<https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br>). Este arquivo é distribuído sob
   CC BY-NC-SA 4.0: uso não comercial.
+- **`euripides-medeia.json`**: a anotação vem do treebank manual **Pedalion Trees** (KU Leuven,
+  <https://github.com/perseids-publications/pedalion-trees>), licença **CC BY-SA 4.0**, como o resto.
 - **`herodoto-historias.json`**: para cerca de metade das frases, a anotação do GLAUx vem do
   **PROIEL Treebank** (Universidade de Oslo, <https://github.com/proiel/proiel-treebank>), licença
   **CC BY-NC-SA 3.0** (<https://creativecommons.org/licenses/by-nc-sa/3.0/>). Este arquivo é distribuído

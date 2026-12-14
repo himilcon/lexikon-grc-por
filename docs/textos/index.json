@@ -181,6 +181,28 @@
    "edicaoCurta": "Hicks, 1925",
    "palavras": 14018,
    "versao": "b3f43ea1c1"
+  },
+  {
+   "id": "apolonio-argonautica",
+   "autor": "Apolônio de Rodes",
+   "autorGr": "Ἀπολλώνιος Ῥόδιος",
+   "titulo": "Argonáuticas",
+   "tituloGr": "Ἀργοναυτικά",
+   "descricao": "A epopeia helenística da viagem dos Argonautas: Jasão reúne os heróis e parte na nau Argo em busca do velo de ouro (I–II), o amor de Medeia, filha do rei Eetes, e a conquista do velo (III), e a fuga e o longo regresso pelo Danúbio, pelo Mediterrâneo ocidental e pela Líbia (IV).",
+   "edicaoCurta": "Mooney, 1912",
+   "palavras": 38843,
+   "versao": "fd5872bdee"
+  },
+  {
+   "id": "euripides-medeia",
+   "autor": "Eurípides",
+   "autorGr": "Εὐριπίδης",
+   "titulo": "Medeia",
+   "tituloGr": "Μήδεια",
+   "descricao": "A tragédia de Eurípides (431 a.C.): em Corinto, abandonada por Jasão, que se casa com a filha do rei Creonte, Medeia, a princesa da Cólquida que o ajudou a conquistar o velo de ouro, planeja a vingança — a morte da noiva e do rei, e a dos próprios filhos.",
+   "edicaoCurta": "Murray, 1902",
+   "palavras": 8028,
+   "versao": "bc2d9d6a10"
   }
  ]
 }

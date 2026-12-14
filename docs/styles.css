@@ -319,3 +319,15 @@ body.reading main { max-width: 1240px; }
 .rtext .sec.capm { font-size: 14px; font-weight: 700; color: var(--accent); vertical-align: baseline; line-height: inherit; padding-right: 5px; }
 .rtext .sec.secm { color: var(--ink-soft); font-size: 11px; }
 .tcard-col { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); margin-left: 6px; }
+
+/* poesia: número de verso à direita, de 5 em 5; os demais ficam só como âncora */
+.rtext .sec.vm { font-size: 0; padding: 0; }
+.rtext .sec.vm.v5 {
+  float: right; font-size: 11px; line-height: inherit; vertical-align: baseline;
+  color: var(--ink-soft); padding: 0 0 0 10px;
+}
+.rtext p.verse .vl { display: block; padding-left: 1.6em; text-indent: -1.6em; }
+.rtext p.verse .lab { display: inline-block; text-indent: 0; }
+.rtext p.verse { padding-right: 2.4em; }
+.rtext p.verse .vl { position: relative; }
+.rtext p.verse .sec.vm.v5 { float: none; position: absolute; right: -2.4em; top: .35em; text-indent: 0; padding: 0; }

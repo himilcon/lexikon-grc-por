@@ -97,6 +97,8 @@ Textos disponíveis:
 | Heródoto, *Histórias* (Ἱστορίαι) | Godley, Loeb 1920 (Perseus) — anotação manual (PROIEL) em ~46% das frases | 184 943 |
 | Marco Aurélio, *Meditações* (Τὰ εἰς ἑαυτόν) | Leopold, Teubner 1908 (Perseus) | 29 267 |
 | Diógenes Laércio, *Vidas*, livro X: **Epicuro** (cartas a Heródoto, Pítocles e Meneceu; *Máximas capitais*) | Hicks, Loeb 1925 (Perseus) | 14 018 |
+| Apolônio de Rodes, *Argonáuticas* (Ἀργοναυτικά) | Mooney, 1912 (Perseus) | 38 843 |
+| Eurípides, *Medeia* (Μήδεια) | Murray, Oxford 1902 (Perseus) — anotação manual (Pedalion Trees) | 8 028 |
 
 As edições digitais de Bekker do *Órganon* (exceto as *Categorias*) não trazem a numeração de página e
 linha; a referência é livro.capítulo ou capítulo.seção. No First1KGreek, *Primeiros* e *Segundos
@@ -113,6 +115,14 @@ Meneceu, o sábio, adivinhação e cirenaicos, e as *Máximas capitais*. A divis
 `partes` no metadado (cada parte começa no parágrafo cujo texto principia por `inicio`). A margem traz
 as seções (§§), e o campo de referência aceita o número da seção (`122` → *Carta a Meneceu*). Os escólios
 que Hicks imprime no texto aparecem entre [ ]; os números romanos das *Máximas* são rótulos do editor.
+
+**Poesia.** Com `verso` no metadado, cada verso ocupa uma linha (o verso longo que quebra na tela fica
+recuado), os números de verso aparecem à direita de cinco em cinco e a referência é livro.verso
+(*Argonáuticas*, `3.275`) ou só o verso (*Medeia*, `1078`). Na *Medeia*, `drama` dá nome às partes —
+prólogo, párodo, episódios, estásimos e êxodo, uma por página, com estrofes e antístrofes como
+subdivisões —; a divisão é a do TEI do Perseus (o párodo, por exemplo, começa no v. 96, com os
+anapestos de Medeia e da Ama). Cada fala começa com o nome do personagem; as rubricas vão entre
+parênteses. Onde o editor corrige o manuscrito (`<choice>`), mostra-se só a forma corrigida.
 
 Em Platão, a margem traz a paginação de **Stephanus** (17a, 514a), e o campo de referência leva direto
 a ela; cada nova fala ou parágrafo começa em linha nova, com o nome do interlocutor (ΣΩ., ΜΕΝ.) quando
@@ -155,6 +165,8 @@ pelas letras sem diacríticos; a ortografia exibida é sempre a do TEI. Resultad
 | *Tópicos* | 44 116 de 44 125 | 129 de 1 506 | 316 (0,7%) |
 | *Refutações sofísticas* | 14 112 de 14 115 | 69 de 1 056 | 176 (1,2%) |
 | *Meditações* | 29 227 de 29 267 | 426 de 3 589 | 587 (2,0%: vocabulário da koiné e nomes romanos) |
+| *Argonáuticas* | 38 817 de 38 843 | 1 169 de 5 547 | 2 028 (5,2%: nomes próprios e vocabulário épico) |
+| *Medeia* | 7 897 de 8 028 | 25 de 1 672 | 25 (0,3%) |
 | Diógenes Laércio X (*Epicuro*) | 13 997 de 14 018 | 294 de 2 110 | 524 (3,7%: sobretudo nomes próprios de discípulos e destinatários) |
 
 As palavras sem análise são, em geral, as que o editor exclui ([ ]) ou variantes ausentes da versão do
@@ -185,7 +197,8 @@ fixado em `PREFERRED`, ambos em `scripts/build_text.py`.
    campo de referência; `treebank` nomeia a anotação manual, quando houver; `selecionar` escolhe um
    livro de um arquivo maior e `glauxFiltro` recorta o GLAUx do mesmo modo, ex.: `{"div_book": "10"}`;
    `partes` cria divisões temáticas que não estão no TEI, `paginar` mostra uma parte por vez e
-   `ignorarCabecalhos` omite os títulos do TEI — ver o metadado de Diógenes Laércio).
+   `ignorarCabecalhos` omite os títulos do TEI — ver o metadado de Diógenes Laércio; `verso` ativa o
+   modo de poesia e `drama` o de teatro — ver os metadados das *Argonáuticas* e da *Medeia*).
 4. Rode o conversor e confira, na lista que ele imprime, os lemas sem verbete: lemas malformados pelo
    lematizador (ex.: `ἔρχοναι` para εἶναι) vão para `LEMMA_FIX`.
 5. Gere o arquivo:

@@ -1,0 +1,34 @@
+{
+  "id": "apolonio-argonautica",
+  "autor": "Apolônio de Rodes",
+  "autorGr": "Ἀπολλώνιος Ῥόδιος",
+  "titulo": "Argonáuticas",
+  "tituloGr": "Ἀργοναυτικά",
+  "cts": "urn:cts:greekLit:tlg0001.tlg001",
+  "edicao": "Apollonius Rhodius, The Argonautica, ed. George W. Mooney. London: Longmans, Green, 1912.",
+  "edicaoCurta": "Mooney, 1912",
+  "referencia": "Verso",
+  "exemploRef": "3.275",
+  "verso": true,
+  "niveis": [
+    {
+      "nome": "Livro",
+      "rotulos": {"1": "I", "2": "II", "3": "III", "4": "IV"}
+    }
+  ],
+  "fonteTexto": {
+    "nome": "Perseus Digital Library (canonical-greekLit)",
+    "url": "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0001/tlg001/tlg0001.tlg001.perseus-grc2.xml",
+    "arquivo": "data/tlg0001/tlg001/tlg0001.tlg001.perseus-grc2.xml",
+    "licenca": "CC BY-SA 4.0"
+  },
+  "fonteAnotacao": {
+    "nome": "GLAUx — The Greek Language Automated (A. Keersmaekers, KU Leuven)",
+    "url": "https://github.com/alekkeersmaekers/glaux",
+    "arquivo": "xml/0001-001.xml",
+    "licenca": "CC BY-SA 4.0",
+    "nota": "Lemas, morfologia e sintaxe anotados automaticamente (precisão informada pelo projeto: lemas 98,8%, morfologia 97,2%, sintaxe ~80%). Em poesia épica, com formas jônicas e homéricas, a anotação automática erra mais que em prosa ática."
+  },
+  "notaEdicao": "Um verso por linha; os números à direita contam os versos de cinco em cinco, e a referência é livro.verso (ex.: 3.275). Um novo parágrafo começa onde Mooney recua o verso. Entre [ ] estão os versos que o editor considera interpolados; onde ele corrige o manuscrito, mostra-se só a forma corrigida.",
+  "descricao": "A epopeia helenística da viagem dos Argonautas: Jasão reúne os heróis e parte na nau Argo em busca do velo de ouro (I–II), o amor de Medeia, filha do rei Eetes, e a conquista do velo (III), e a fuga e o longo regresso pelo Danúbio, pelo Mediterrâneo ocidental e pela Líbia (IV)."
+}

@@ -198,6 +198,24 @@ def tei_blocks(path, meta):
     # cada uma começa no parágrafo cujo texto principia por "inicio"
     parts = meta.get("partes") or []
     skip_heads = bool(meta.get("ignorarCabecalhos"))
+    # Poesia (Apolônio de Ródio): os versos de um trecho formam um parágrafo, um verso por linha;
+    # novo parágrafo onde o editor recua o verso (rend="align(indent)") e no início de cada livro
+    verse = bool(meta.get("verso"))
+    state["vpar"] = None
+    # Teatro (Eurípides): episódios e cantos corais viram partes (uma por página), com os nomes de
+    # meta["drama"]; estrofes e antístrofes, subdivisões; a referência é só o número do verso
+    drama = meta.get("drama") or {}
+    dcount = {}
+
+    def line_range(el):
+        nums = [l.get("n") for l in el.iter(f"{TEI}l") if l.get("n") and l.get("style") != "hidden"]
+        return (nums[0], nums[-1]) if nums else ("", "")
+
+    def new_par(lab=None):
+        cur = {"t": "p", "x": [{"lab": lab}, {"br": 1}] if lab else []}
+        blocks.append(cur)
+        state["vpar"] = cur
+        return cur
 
     def milestone(ch):
         unit = (ch.get("unit") or "").lower()
@@ -247,6 +265,12 @@ def tei_blocks(path, meta):
                 items.append("⟨")
                 walk(ch, items)
                 items.append("⟩")
+            elif tag == "choice":                     # correção do editor: só a forma corrigida (corr/reg)
+                pick = next((c for c in ch if c.tag.replace(TEI, "") in ("corr", "reg")), None)
+                if pick is None and len(ch):
+                    pick = ch[0]
+                if pick is not None:
+                    walk(pick, items)
             elif tag == "gap":
                 items.append(" … ")
             elif tag == "l":                          # verso citado: um por linha
@@ -272,6 +296,27 @@ def tei_blocks(path, meta):
     def visit(el, depth):
         for ch in el:
             tag = ch.tag.replace(TEI, "")
+            if tag == "div" and drama and ch.get("type") == "textpart" and ch.get("subtype") in drama.get("partes", {}):
+                st = ch.get("subtype")
+                k = dcount[st] = dcount.get(st, 0) + 1
+                nome, chip, cid = drama["partes"][st][k - 1]
+                a, b = line_range(ch)
+                blocks.append({"t": "c", "c": cid, "lv": 0, "rot": f"{nome} (vv. {a}–{b})", "chip": chip})
+                state["vpar"] = None
+                state["dpart"] = cid
+                visit(ch, depth)
+                continue
+            if tag == "div" and drama and ch.get("type") == "textpart" and ch.get("subtype") in drama.get("sub", {}):
+                st, n = ch.get("subtype"), ch.get("n") or ""
+                nome = drama["sub"][st] + (f" {n}" if n else "")
+                a, b = line_range(ch)
+                blocks.append({"t": "c", "c": f'{state.get("dpart", "")}-{st}{n}', "lv": 1,
+                               "rot": f"{nome} (vv. {a}–{b})", "chip": nome})
+                state["vpar"] = None
+                visit(ch, depth)
+                continue
+            if tag == "note":
+                continue                              # lista de personagens etc.: não entra no texto lido
             if tag == "div":
                 kind = as_marks.get(ch.get("subtype")) if ch.get("type") == "textpart" else None
                 if select and depth == 0 and ch.get("type") == "textpart" and ch.get("subtype") == select[0]:
@@ -287,6 +332,7 @@ def tei_blocks(path, meta):
                     visit(ch, depth + 1)
                 elif ch.get("type") == "textpart" and ch.get("subtype") not in skip_divs:
                     state["path"] = state["path"][:depth] + [ch.get("n")]
+                    state["vpar"] = None
                     rot, chip = label(depth, ch.get("n"))
                     blocks.append({"t": "c", "c": ".".join(state["path"]), "lv": depth, "rot": rot, "chip": chip})
                     visit(ch, depth + 1)
@@ -294,6 +340,30 @@ def tei_blocks(path, meta):
                     visit(ch, depth)
             elif tag == "head" and skip_heads:
                 continue
+            elif tag == "sp" and verse:
+                state["vpar"] = None
+                visit(ch, depth)
+                state["vpar"] = None
+            elif tag == "speaker" and verse:
+                new_par(re.sub(r"\s+", " ", "".join(ch.itertext())).strip())
+            elif tag == "stage" and verse:
+                cur = state["vpar"] or new_par()
+                cur["x"].append({"lab": "(" + re.sub(r"\s+", " ", "".join(ch.itertext())).strip().rstrip(".") + ")"})
+            elif tag == "l" and verse and ch.get("style") == "hidden":
+                continue
+            elif tag == "l" and verse:
+                cur = state["vpar"]
+                if cur is not None and len(cur["x"]) and all(isinstance(i, dict) and ("lab" in i or "br" in i) for i in cur["x"]):
+                    pass                              # primeiro verso depois do nome do personagem
+                elif cur is None or "indent" in (ch.get("rend") or ""):
+                    cur = {"t": "p", "x": []}
+                    blocks.append(cur)
+                    state["vpar"] = cur
+                elif cur["x"]:
+                    cur["x"].append({"br": 1})
+                n = ch.get("n") or ""
+                cur["x"].append({"s": ".".join(state["path"] + [n]), "d": n, "k": "v"})
+                walk(ch, cur["x"])
             elif tag in ("p", "head", "l", "ab"):
                 if parts and state["part"] < len(parts) and tag == "p":
                     pt = parts[state["part"]]

@@ -1,0 +1,111 @@
+{
+  "id": "euripides-medeia",
+  "autor": "Eurípides",
+  "autorGr": "Εὐριπίδης",
+  "titulo": "Medeia",
+  "tituloGr": "Μήδεια",
+  "cts": "urn:cts:greekLit:tlg0006.tlg003",
+  "edicao": "Euripidis Fabulae, tomo I, ed. Gilbert Murray. Oxford: Clarendon Press, 1902.",
+  "edicaoCurta": "Murray, 1902",
+  "referencia": "Verso",
+  "exemploRef": "1078",
+  "verso": true,
+  "ignorarDivisoes": [
+    "anapests",
+    "lyric"
+  ],
+  "drama": {
+    "partes": {
+      "episode": [
+        [
+          "Prólogo",
+          "Prólogo",
+          "prologo"
+        ],
+        [
+          "Primeiro episódio",
+          "1º ep.",
+          "ep1"
+        ],
+        [
+          "Segundo episódio",
+          "2º ep.",
+          "ep2"
+        ],
+        [
+          "Terceiro episódio",
+          "3º ep.",
+          "ep3"
+        ],
+        [
+          "Quarto episódio",
+          "4º ep.",
+          "ep4"
+        ],
+        [
+          "Quinto episódio",
+          "5º ep.",
+          "ep5"
+        ],
+        [
+          "Êxodo",
+          "Êxodo",
+          "exodo"
+        ]
+      ],
+      "choral": [
+        [
+          "Párodo",
+          "Párodo",
+          "parodo"
+        ],
+        [
+          "Primeiro estásimo",
+          "1º est.",
+          "est1"
+        ],
+        [
+          "Segundo estásimo",
+          "2º est.",
+          "est2"
+        ],
+        [
+          "Terceiro estásimo",
+          "3º est.",
+          "est3"
+        ],
+        [
+          "Quarto estásimo",
+          "4º est.",
+          "est4"
+        ],
+        [
+          "Quinto estásimo",
+          "5º est.",
+          "est5"
+        ]
+      ]
+    },
+    "sub": {
+      "strophe": "Estrofe",
+      "antistrophe": "Antístrofe",
+      "epode": "Epodo"
+    }
+  },
+  "fonteTexto": {
+    "nome": "Perseus Digital Library (canonical-greekLit)",
+    "url": "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0006/tlg003/tlg0006.tlg003.perseus-grc2.xml",
+    "arquivo": "data/tlg0006/tlg003/tlg0006.tlg003.perseus-grc2.xml",
+    "licenca": "CC BY-SA 4.0"
+  },
+  "fonteAnotacao": {
+    "nome": "GLAUx (A. Keersmaekers, KU Leuven), sobre o treebank manual Pedalion Trees (T. Van Hal, A. Keersmaekers e equipe, KU Leuven)",
+    "url": "https://github.com/alekkeersmaekers/glaux",
+    "arquivo": "xml/0006-003.xml",
+    "licenca": "CC BY-SA 4.0",
+    "nota": "Lemas, morfologia e sintaxe anotados manualmente (Pedalion Trees, https://github.com/perseids-publications/pedalion-trees, CC BY-SA 4.0) e harmonizados pelo GLAUx; mais confiáveis que a anotação automática."
+  },
+  "treebank": "treebank Pedalion Trees",
+  "notaEdicao": "Cada episódio ou canto coral é uma parte; as estrofes, antístrofes e epodos aparecem como subdivisões. A divisão vem da edição digital do Perseus, e os nomes (prólogo, párodo, episódios, estásimos, êxodo) são os da análise tradicional da tragédia. Um verso por linha, com o nome do personagem no início de cada fala; os números à direita contam os versos de cinco em cinco, e a referência é o número do verso (ex.: 1078). Entre [ ] estão os versos que Murray considera interpolados; entre ⟨ ⟩, o que ele acrescenta; entre parênteses, as rubricas.",
+  "descricao": "A tragédia de Eurípides (431 a.C.): em Corinto, abandonada por Jasão, que se casa com a filha do rei Creonte, Medeia, a princesa da Cólquida que o ajudou a conquistar o velo de ouro, planeja a vingança — a morte da noiva e do rei, e a dos próprios filhos."
+}
